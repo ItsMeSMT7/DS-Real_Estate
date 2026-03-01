@@ -1,0 +1,17 @@
+{
+  "name": "brockerpro-root",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "start": "npx kill-port 5000 5173 && concurrently \"npm run backend\" \"npm run frontend\" \"npm run open-client\"",
+    "backend": "cd backend && npm start",
+    "frontend": "cd frontend && npm run dev -- --port 5173",
+    "open-client": "npx wait-on tcp:5000 && start http://localhost:5173",
+    "install-all": "npm install && cd backend && npm install && cd frontend && npm install"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2",
+    "kill-port": "^2.0.1",
+    "wait-on": "^7.2.0"
+  }
+}
